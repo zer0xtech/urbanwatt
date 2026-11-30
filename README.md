@@ -4,7 +4,7 @@
 
 ## Arborescence du dépôt
 * **`app/`** : Code source applicatif (API et interface web minimaliste).
-* **`docs/`** : Modélisation (MCD/MLD), règles de gestion et documentation des tests.
+* **`docs/`** : Modélisation (MCD/MLD), règles de gestion et document du projet
 * **`data/`** : Fichiers CSV.
 * **`infra/`** : Configuration (ex: Docker) et variables d'environnement (`.env.example`).
 * **`sauvegardes/`** : Procédures et preuves de sauvegarde/restauration de la base.
@@ -25,6 +25,7 @@
 | `docs/mcd_mld.md` + `docs/mld.png` | Modèle conceptuel et logique, cardinalités, normalisation |
 | `docs/dictionnaire_donnees.md` | Toutes les colonnes, types et contraintes |
 | `docs/regles_gestion.md` | Les règles métier et leur mise en œuvre |
+| `docs/Projet Transversal - SQL Server.docx` | Document du projet avec toute la doc et les consignes / étapes |
 
 ## Répartition des tâches
 
