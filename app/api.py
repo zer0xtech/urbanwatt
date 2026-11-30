@@ -1,9 +1,10 @@
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 import psycopg
 from psycopg.rows import dict_row
-from fastapi.middleware.cors import CORSMiddleware
 import os
 from dotenv import load_dotenv
 
@@ -37,6 +38,17 @@ def get_stations():
 @app.get("/api/stations/{id_station}/bornes")
 def get_station_bornes(id_station: int):
     with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        station = conn.execute(
+            "SELECT 1 FROM stations WHERE id_station = %s",
+            (id_station,),
+        ).fetchone()
+
+        if not station:
+            raise HTTPException(
+                status_code=404,
+                detail="Cette station n'existe pas, veuillez réessayer votre requète",
+            )
+        
         return conn.execute(
             "SELECT id_borne, code_borne, puissance_kw, connecteur, etat "
             "FROM bornes WHERE id_station = %s ORDER BY code_borne",
